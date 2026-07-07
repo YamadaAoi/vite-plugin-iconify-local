@@ -1,0 +1,96 @@
+{
+  "name": "vite-plugin-iconify-vue2-local",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsc --noEmit",
+    "watch": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "prepare": "simple-git-hooks",
+    "csadd": "changeset",
+    "csver": "pnpm changeset version",
+    "release-only": "changeset publish --registry=https://registry.npmjs.com/",
+    "release": "pnpm build && pnpm release-only"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YamadaAoi/vite-plugin-iconify-vue2-local.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "vite",
+    "plugin",
+    "iconify",
+    "local",
+    "vite-plugin-iconify-local"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "zhouyinkui",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/YamadaAoi/vite-plugin-iconify-vue2-local/issues"
+  },
+  "homepage": "https://github.com/YamadaAoi/vite-plugin-iconify-vue2-local#readme",
+  "dependencies": {
+    "@iconify/tools": "~2.2.6",
+    "fast-glob": "^3.3.2",
+    "fs-extra": "^11.3.2"
+  },
+  "devDependencies": {
+    "@changesets/cli": "2.29.8",
+    "@types/fs-extra": "11.0.4",
+    "@types/node": "25.9.3",
+    "@typescript-eslint/eslint-plugin": "8.51.0",
+    "@typescript-eslint/parser": "8.51.0",
+    "eslint": "9.39.2",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-prettier": "5.5.4",
+    "lint-staged": "16.2.7",
+    "prettier": "3.7.4",
+    "simple-git-hooks": "2.13.1",
+    "tsup": "8.5.1",
+    "typescript": "5.7.2"
+  },
+  "peerDependencies": {
+    "vite": ">=5.2.0"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged --allow-empty --concurrent false"
+  },
+  "lint-staged": {
+    "*": [
+      "prettier --write --cache --ignore-unknown"
+    ],
+    "*.{ts,tsx,vue}": [
+      "eslint --cache --fix"
+    ]
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "simple-git-hooks"
+    ]
+  }
+}
